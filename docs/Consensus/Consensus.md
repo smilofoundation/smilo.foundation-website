@@ -3,6 +3,8 @@ With no need for POW/POS in a permissioned network, Smilo instead offers multipl
 
 * __Istanbul DAO (Byzantine Fault Tolerance) Consensus__: A PBFT-inspired consensus algorithm with immediate transaction finality and Smart contracts, by Autonity.  See [Istanbul BFT Consensus documentation](./ibft/ibft), the [RPC API](./ibft/istanbul-rpc-api), and this [technical web article](https://medium.com/@smilofoundation/smilo-v1-9-2-2-smilodon-populator-autonomous-community-geth-1-9-2-6aa7d65ab3d9) for more information
 
+* __HotStuff (Byzantine Fault Tolerance) Consensus__: The basic form of HotStuff, one block per height, by Smilo Team: a leader collects the votes into quorum certificates, final blocks, a quorum of `ceil(2N/3)`, a view change which keeps a block that was prepared, and the safety data of a validator on disk. It needs no smart contract. See [HotStuff Consensus documentation](./hotstuff/hotstuff), the [parameters](./hotstuff/hotstuff-parameters) and the [RPC API](./hotstuff/hotstuff-rpc-api)
+
 * __QBFT (Byzantine Fault Tolerance) Consensus__: The successor of Istanbul BFT: a fixed set of validators, immediate finality, a quorum of `ceil(2N/3)` and a round change which proves the block that was prepared, by Smilo Team. It needs no smart contract. See [QBFT Consensus documentation](./qbft/qbft), the [parameters](./qbft/qbft-parameters) and the [RPC API](./qbft/qbft-rpc-api)
 
 * __Sport (Byzantine Fault Tolerance) Consensus__: A PBFT-inspired consensus algorithm with immediate transaction finality and mining rewards, by Smilo Team. See [Sport BFT Consensus documentation](./sport/sport), the [RPC API](./sport/sport-rpc-api)
