@@ -7,7 +7,9 @@ With no need for POW/POS in a permissioned network, Smilo instead offers multipl
 
 * __Raft (Crash Fault Tolerance) Consensus__: A leader orders the blocks through the Raft log, by Smilo Team on the etcd Raft library. **Not Byzantine fault tolerant**: for one operator who trusts every member. See [Raft Consensus documentation](./raft/raft).
 
-* __Proof of Work Consensus__: Real Ethash, or Etchash from a fork block, by Smilo Team: every header is checked (seal, difficulty, time), an Ethereum chain (`noSmiloPay`), eth/68. See [Proof of Work Consensus documentation](./pow/pow).\n\n* __Fast-HotStuff (Byzantine Fault Tolerance) Consensus__: The Jolteon engine with the view change of Fast-HotStuff, by Smilo Team: the first timeout goes to the next leader only, who proves with an aggregated QC that it extends the highest QC; two-block commit; fixed validators. See [Fast-HotStuff Consensus documentation](./fasthotstuff/fasthotstuff).
+* __Proof of Work Consensus__: Real Ethash, or Etchash from a fork block, by Smilo Team: every header is checked (seal, difficulty, time), an Ethereum chain (`noSmiloPay`), eth/68. See [Proof of Work Consensus documentation](./pow/pow).
+
+* __Fast-HotStuff (Byzantine Fault Tolerance) Consensus__: The Jolteon engine with the view change of Fast-HotStuff, by Smilo Team: the first timeout goes to the next leader only, who proves with an aggregated QC that it extends the highest QC; two-block commit; fixed validators. See [Fast-HotStuff Consensus documentation](./fasthotstuff/fasthotstuff).
 
 * __MonadBFT (Byzantine Fault Tolerance) Consensus__: The chained consensus of the Jolteon family with tail-forking resistance, no-endorsement certificates and speculative commit, by Smilo Team. See [MonadBFT Consensus documentation](./monadbft/monadbft).
 

@@ -146,7 +146,8 @@ Smilo Team of independent open source contributors developed and adapted existin
     <li><router-link to="/Consensus/hotstuff/hotstuff" class="black">HotStuff</router-link></li>
     <li><router-link to="/Consensus/jolteon/jolteon" class="black">Jolteon</router-link></li>
     <li><router-link to="/Consensus/monadbft/monadbft" class="black">MonadBFT</router-link></li>
-    <li><router-link to="/Consensus/fasthotstuff/fasthotstuff" class="black">Fast-HotStuff</router-link></li>\n    <li><router-link to="/Consensus/pow/pow" class="black">Proof of Work</router-link></li>
+    <li><router-link to="/Consensus/fasthotstuff/fasthotstuff" class="black">Fast-HotStuff</router-link></li>
+    <li><router-link to="/Consensus/pow/pow" class="black">Proof of Work</router-link></li>
     <li><router-link to="/Consensus/raft/raft" class="black">Raft</router-link></li>
     <li><router-link to="/Consensus/sport/sport" class="black">Sport</router-link></li>
     <li><router-link to="/Consensus/sportdao/sportdao" class="black">Sport DAO</router-link></li>
