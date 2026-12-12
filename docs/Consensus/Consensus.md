@@ -7,6 +7,8 @@ With no need for POW/POS in a permissioned network, Smilo instead offers multipl
 
 * __Raft (Crash Fault Tolerance) Consensus__: A leader orders the blocks through the Raft log, by Smilo Team on the etcd Raft library. **Not Byzantine fault tolerant**: for one operator who trusts every member. See [Raft Consensus documentation](./raft/raft).
 
+* __Jolteon (Byzantine Fault Tolerance) Consensus__: The chained consensus of DiemBFT v4 with the two-block commit rule, by Smilo Team: a block in every round, votes to the next leader, timeouts which make a certificate, fixed validators. See [Jolteon Consensus documentation](./jolteon/jolteon).
+
 * __QBFT (Byzantine Fault Tolerance) Consensus__: The successor of Istanbul BFT: a fixed set of validators, immediate finality, a quorum of `ceil(2N/3)` and a round change which proves the block that was prepared, by Smilo Team. It needs no smart contract. See [QBFT Consensus documentation](./qbft/qbft), the [parameters](./qbft/qbft-parameters) and the [RPC API](./qbft/qbft-rpc-api)
 
 * __Sport (Byzantine Fault Tolerance) Consensus__: A PBFT-inspired consensus algorithm with immediate transaction finality and mining rewards, by Smilo Team. See [Sport BFT Consensus documentation](./sport/sport), the [RPC API](./sport/sport-rpc-api)
