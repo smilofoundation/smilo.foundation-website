@@ -1,0 +1,21 @@
+# Fast-HotStuff Consensus
+
+Fast-HotStuff (Jalalzai, Niu, Feng and Gai, IEEE TDSC 2024, [arXiv 2010.11454](https://arxiv.org/abs/2010.11454)) is a two-chain HotStuff with fixed validators and immediate finality. Smilo has it in the Smilo node
+(go-smilo), chosen by the `fasthotstuff` key of the genesis file. It needs no smart contract. It is the Jolteon engine of Smilo with the view change of Fast-HotStuff.
+
+## What it is
+
+* **The first timeout goes to the next leader only.** When a round fails, each validator sends one signed NEW-VIEW message, with its highest quorum certificate, to the leader of the next round, not to everyone. With a quorum of them the leader makes the aggregated QC (AggQC) and proposes with it: a view change with a number of messages linear in the validators when one leader fails.
+* **The AggQC is the proof.** The block carries it, and the validators check that the block extends the highest QC in it; only that one QC is checked in full.
+* **Two-chain commit with a direct chain.** A block is committed when the block after it, of the next round, is certified. The attack of the Twins paper on an earlier manuscript, which committed over rounds which are not one after the other, is a test.
+* **What is not the paper's:** the paper leaves the synchroniser of the validators open. From the second timeout of a round the NEW-VIEW message goes to all validators, as in Jolteon, and so does the first one of a round entered after a failed round.
+
+The quorum is `ceil(2N/3)`; the leader of the round `r` is the validator `r mod N`; one validator, or at least four.
+
+## What it does not do yet
+
+* BLS aggregation (the paper's cheaper check of the AggQC), blacklisting a leader by the proof of its bad proposal, changing the validators, accountability.
+* Run every validator with `--gcmode archive`.
+
+The parameters and the genesis file are in [Fast-HotStuff parameters](./fasthotstuff-parameters), the RPC API in [Fast-HotStuff RPC API](./fasthotstuff-rpc-api). The source and the tests are in the
+[go-smilo repository](https://github.com/smilofoundation/go-smilo/blob/master/docs/fasthotstuff.md).

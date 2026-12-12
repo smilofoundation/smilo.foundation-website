@@ -7,6 +7,8 @@ With no need for POW/POS in a permissioned network, Smilo instead offers multipl
 
 * __Raft (Crash Fault Tolerance) Consensus__: A leader orders the blocks through the Raft log, by Smilo Team on the etcd Raft library. **Not Byzantine fault tolerant**: for one operator who trusts every member. See [Raft Consensus documentation](./raft/raft).
 
+* __Fast-HotStuff (Byzantine Fault Tolerance) Consensus__: The Jolteon engine with the view change of Fast-HotStuff, by Smilo Team: the first timeout goes to the next leader only, who proves with an aggregated QC that it extends the highest QC; two-block commit; fixed validators. See [Fast-HotStuff Consensus documentation](./fasthotstuff/fasthotstuff).
+
 * __MonadBFT (Byzantine Fault Tolerance) Consensus__: The chained consensus of the Jolteon family with tail-forking resistance, no-endorsement certificates and speculative commit, by Smilo Team. See [MonadBFT Consensus documentation](./monadbft/monadbft).
 
 * __Jolteon (Byzantine Fault Tolerance) Consensus__: The chained consensus of DiemBFT v4 with the two-block commit rule, by Smilo Team: a block in every round, votes to the next leader, timeouts which make a certificate, fixed validators. See [Jolteon Consensus documentation](./jolteon/jolteon).
