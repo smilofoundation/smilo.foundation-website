@@ -26,3 +26,6 @@ smart contract, and is meant for a private chain of one company: a test network,
 * Add, remove or replace a member; transfer the leadership by order.
 * Blocks every less than a second, or no blocks without transactions.
 * Announce the blocks to nodes which are not members (they follow through the normal sync, a few seconds later).
+
+The parameters and the genesis file are in [Raft parameters](./raft-parameters), the RPC API in [Raft RPC API](./raft-rpc-api). The source and the
+tests are in the [go-smilo repository](https://github.com/smilofoundation/go-smilo/blob/master/docs/raft.md).
