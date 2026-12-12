@@ -22,7 +22,7 @@ To make it more tangible, we are combining both public and private transactions 
 in such a way that individuals are controlling their personal data by running a light node themselves in form of a (mobile) data wallet that only they can access and share contents of 
 either encrypted or publically depending on requirements and under the terms of the individual. 
 
-Smilo Team of independent open source contributors developed and adapted existing consensus algorithms trusted and extensively tested by industry such as Clique, Tendermint DAO, Istanbul DAO, QBFT, HotStuff and Sport and Sport DAO, providing its users with Permissionless and Permissioned POS and POA options.
+Smilo Team of independent open source contributors developed and adapted existing consensus algorithms trusted and extensively tested by industry such as Clique, Tendermint DAO, Istanbul DAO, QBFT, HotStuff, Raft and Sport and Sport DAO, providing its users with Permissionless and Permissioned POS and POA options.
 
 </div>
 
@@ -144,6 +144,7 @@ Smilo Team of independent open source contributors developed and adapted existin
     <li><router-link to="/Consensus/ibft/ibft" class="black">Istanbul DAO</router-link></li>
     <li><router-link to="/Consensus/qbft/qbft" class="black">QBFT</router-link></li>
     <li><router-link to="/Consensus/hotstuff/hotstuff" class="black">HotStuff</router-link></li>
+    <li><router-link to="/Consensus/raft/raft" class="black">Raft</router-link></li>
     <li><router-link to="/Consensus/sport/sport" class="black">Sport</router-link></li>
     <li><router-link to="/Consensus/sportdao/sportdao" class="black">Sport DAO</router-link></li>
     <li><router-link to="/Consensus/tendermintdao/tendermintdao" class="black">Tendermint DAO</router-link></li>
