@@ -7,6 +7,8 @@ With no need for POW/POS in a permissioned network, Smilo instead offers multipl
 
 * __Raft (Crash Fault Tolerance) Consensus__: A leader orders the blocks through the Raft log, by Smilo Team on the etcd Raft library. **Not Byzantine fault tolerant**: for one operator who trusts every member. See [Raft Consensus documentation](./raft/raft).
 
+* __ZBFT (Byzantine Fault Tolerance) Consensus__: Tendermint with open native staking, by Smilo Team: keys which change every term, a committee drawn at random with a seed the members make together, a lottery for the proposer, penalties for equivocation proved on chain, and a social recovery fork. See [ZBFT Consensus documentation](./zbft/zbft).
+
 * __Proof of Work Consensus__: Real Ethash, or Etchash from a fork block, by Smilo Team: every header is checked (seal, difficulty, time), an Ethereum chain (`noSmiloPay`), eth/68. See [Proof of Work Consensus documentation](./pow/pow).
 
 * __Fast-HotStuff (Byzantine Fault Tolerance) Consensus__: The Jolteon engine with the view change of Fast-HotStuff, by Smilo Team: the first timeout goes to the next leader only, who proves with an aggregated QC that it extends the highest QC; two-block commit; fixed validators. See [Fast-HotStuff Consensus documentation](./fasthotstuff/fasthotstuff).
