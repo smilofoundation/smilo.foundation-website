@@ -21,3 +21,7 @@ ZBFT is a Byzantine fault tolerant engine of the Smilo node (go-smilo), chosen b
 
 The parameters and the genesis keys are in [ZBFT parameters](./zbft-parameters). The white paper, the reference and the tests are in the
 [go-smilo repository](https://github.com/smilofoundation/go-smilo/blob/master/docs/zbft.md).
+
+## What was measured
+
+Checking an aggregated certificate of a committee costs about one millisecond whatever its size (0.8 to 1.2 ms from 4 to 1000 members, one core of an i7-11800H); aggregating the signatures grows slowly (16 us for 4 members, 0.3 ms for 1000). Checking one vote alone costs about 0.85 ms; the core checks the votes of a round in batches (one check for all the votes for one value), whose cost was not benchmarked. Four validators on one host make a block a second; larger committees, latency and packet loss were not measured. A validator which signs two prevotes of a round is found by the other nodes, which send the evidence themselves, and the key is guilty on the chain (end to end test with a byzantine node).

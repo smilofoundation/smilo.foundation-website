@@ -25,7 +25,7 @@ The `zbft` section of the `config` of the genesis file:
 ```
 
 * `block-period`, `epoch-period`: seconds between blocks and blocks of an epoch (default 1800).
-* `seat-size`: wei of one seat. A bond is a whole number of seats. `unbonding-period`: blocks which a seat waits after an unbond. Choose a period at least as long as a term and its freeze.
+* `seat-size`: wei of one seat. A bond is a whole number of seats. `unbonding-period`: blocks which a seat waits after an unbond, and the window in which evidence of an equivocation can be proved (the statement must be at most this old). A staker which has term keys is not released before the end of the last term it has a key for plus this window, so a penalty can always be taken from its stake. The keys of a term are deleted from the state when its window closes (`getPrunedTerms` says how many terms are done).
 * `max-committee-size`: the most members of a committee (default 100). A committee has one member or at least four.
 * `transport`: `"engine"` (the `zbft` capability of the p2p server), the only one; the key may be left out. The chain keeps no enode of a staker.
 * `term-length` (blocks, a multiple of the epoch period; 0 means no terms) and `term-freeze` (blocks before a term when the registration of its keys closes; at least two epochs).
@@ -36,7 +36,7 @@ The `zbft` section of the `config` of the genesis file:
 
 ## Staking
 
-Transactions to the reserved account `0x0000...5a42`: `0x01` bond, `0x02` unbond, `0x03` claim, `0x04` term keys, `0x05` evidence of an equivocation. The RPC module `zbft` has `getCommittee`, `getStaker`, `isGuilty`, `getEvidence`, `getBeacon` (a finished epoch says `pruned`) and `getMissed`; the module `zbftadmin` (not public) has `reportEvidence`, which sends an evidence from the account of the node after it checked it.
+Transactions to the reserved account `0x0000...5a42`: `0x01` bond, `0x02` unbond, `0x03` claim, `0x04` term keys, `0x05` evidence of an equivocation. The RPC module `zbft` has `getCommittee`, `getStaker`, `isGuilty`, `getEvidence`, `getBeacon` (a finished epoch says `pruned`), `getPrunedTerms` and `getMissed`; the module `zbftadmin` (not public) has `reportEvidence`, which sends an evidence from the account of the node after it checked it.
 
 ## Node flags
 
