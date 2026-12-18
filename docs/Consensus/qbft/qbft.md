@@ -1,7 +1,7 @@
 # QBFT Consensus
 
-QBFT is the successor of Istanbul BFT. It is a proof of authority consensus with a fixed set of validators and
-immediate finality: a block is final when a quorum of the validators committed it, so the chain has no forks and a
+QBFT is the successor of Istanbul BFT. It is a proof of authority consensus with the validators of the genesis (which
+can be changed by vote) and immediate finality: a block is final when a quorum of the validators committed it, so the chain has no forks and a
 transaction is final in the block which has it.
 
 It is chosen by the `qbft` key of the genesis file. It runs in the Smilo node (go-smilo) next to Istanbul DAO, Sport,
@@ -33,14 +33,21 @@ For each block (height) the validators go through rounds. In round `r` one valid
 
 Messages go between the validators over the `qbft/1` capability of the node, next to `eth`.
 
+## Changing the validators
+
+From the block `validator-vote-block` of the genesis config on, validators are added and dropped by votes in the block
+headers, with more than half of the current validators. See [validator voting](https://github.com/smilofoundation/go-smilo/blob/master/docs/validator-voting.md).
+
+## Block size
+
+A message between validators is 10 MiB at most. The node builds blocks with up to 7 MiB of transactions, and a
+validator refuses a proposed block above 9 MiB. The PREPARE proof of a later round travels with one copy of the block.
+
 ## What it does not do yet
 
-* Validators cannot be added or removed by vote: the set of the genesis is the set of the chain.
 * The validators cannot be taken from a smart contract.
 * It is not compatible with Hyperledger Besu or GoQuorum: the header and the messages are Smilo's own.
 * Like Istanbul, it makes one block at a time with `O(N^2)` messages: it is not meant for hundreds of validators.
-* Very large blocks (a few MB) are not supported on a network of ten validators: the proof of a prepared block carries
-  the block.
 
 ## Using it
 

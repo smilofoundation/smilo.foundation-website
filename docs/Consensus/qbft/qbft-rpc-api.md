@@ -31,4 +31,32 @@ qbft.getValidatorsAtHash(blockHash)
 #### Returns
 `[]string` - the addresses of the validators.
 
-The votes of validators (`qbft.propose`, `qbft.discard`, `qbft.candidates`) do not exist yet.
+### qbft.propose
+Sets what this validator votes for, in the blocks it proposes, from `validator-vote-block` on. It is kept in memory: a
+restart forgets it.
+```
+qbft.propose(address, add)
+```
+
+#### Parameters
+`String` - the address. `Boolean` - `true` to add, `false` to drop.
+
+### qbft.discard
+Stops voting about an address.
+```
+qbft.discard(address)
+```
+
+### qbft.proposals
+What this node votes for.
+```
+qbft.proposals
+```
+
+### qbft.getVotes
+The validators and the open votes at a block.
+```
+qbft.getVotes(blockNumber)
+```
+
+Whoever reaches the `qbft` namespace of a validator steers its vote: do not expose it.
