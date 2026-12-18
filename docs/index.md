@@ -144,6 +144,7 @@ Smilo Team of independent open source contributors developed and adapted existin
     <li><router-link to="/Consensus/ibft/ibft" class="black">Istanbul DAO</router-link></li>
     <li><router-link to="/Consensus/qbft/qbft" class="black">QBFT</router-link></li>
     <li><router-link to="/Consensus/hotstuff/hotstuff" class="black">HotStuff</router-link></li>
+    <li><router-link to="/Consensus/chainedhotstuff/chainedhotstuff" class="black">Chained HotStuff</router-link></li>
     <li><router-link to="/Consensus/jolteon/jolteon" class="black">Jolteon</router-link></li>
     <li><router-link to="/Consensus/monadbft/monadbft" class="black">MonadBFT</router-link></li>
     <li><router-link to="/Consensus/fasthotstuff/fasthotstuff" class="black">Fast-HotStuff</router-link></li>
