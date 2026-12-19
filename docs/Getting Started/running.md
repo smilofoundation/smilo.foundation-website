@@ -63,7 +63,7 @@ See the [Smilo API](../api) page for details on the `sendTransaction` call, whic
 
 ### Smilo Contract Design Considerations
 
-1. *Private contracts cannot update public contracts.*  This is because not all participants will be able to execute a private contract, and so if that contract can update a public contract, then each participant will end up with a different state for the public contract.
+1. *Private contracts cannot update public contracts.*  This is because not all participants will be able to execute a private contract, and so if that contract can update a public contract, then each participant will end up with a different state for the public contract. This includes coin (from `v1.17.11.27`): a private transaction has a value of 0, and neither it nor a contract which it calls can send coin of the public state.
 2. *Once a contract has been made public, it can't later be made private.*  If you do need to make a public contract private, it would need to be deleted from the blockchain and a new private contract created.
 
 ## Setting up a multi-node network
