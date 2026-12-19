@@ -21,6 +21,7 @@ HotStuff paper are what you need.
 ## What it does not do
 
 * Changing the validators, BLS aggregation of the certificates, evidence of faulty validators.
+* Passing messages on: every validator has to be a peer of every other one.
 * Run every validator with `--gcmode archive`: after a crash the head of a node can go back otherwise.
 
 The parameters and the genesis file are in [Chained HotStuff parameters](./chainedhotstuff-parameters), the RPC API in
