@@ -28,3 +28,10 @@ With no need for POW/POS in a permissioned network, Smilo instead offers multipl
 * __Tendermint DAO (Byzantine Fault Tolerance) Consensus__: A Tendermint POS Smart contracts consensus algorithm, by Smilo Team, inspired by Autonity Tendermint codebase.  See [Tendermint Consensus documentation](./tendermintdao/tendermintdao), the [RPC API](./tendermintdao/tendermintdao-rpc-api), and this [technical web article](https://medium.com/@smilofoundation/smilo-update-tendermint-consensus-2cc446bd163c) for more information
 
 * __Clique POA Consensus__: a default POA consensus algorithm bundled with Go Ethereum.  See [Clique POA Consensus Documentation](https://github.com/ethereum/EIPs/issues/225) and a [guide to setup clique json](https://hackernoon.com/hands-on-creating-your-own-local-private-geth-node-beginner-friendly-3d45902cc612) with [puppeth](https://blog.ethereum.org/2017/04/14/geth-1-6-puppeth-master/)
+
+## Block size
+
+A message between nodes is 10 MiB at most. Under every engine, from `v1.17.11.25`, the node keeps the receipts of the
+transactions of a block it builds within 8 MiB less 1,000,000 bytes, and fetches receipts which fit no message in parts, so
+that a new node can sync past them. A genesis can make a limit of 9 MiB a rule of the chain (`receiptsLimitBlock`). See
+[block size limits](https://github.com/smilofoundation/go-smilo/blob/master/docs/block-limits.md).
