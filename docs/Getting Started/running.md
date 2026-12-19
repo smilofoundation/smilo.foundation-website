@@ -46,8 +46,6 @@ Example JSON RPC API call to send a private transaction:
             "from": "0xb60e8dd61c5d32be8058bb8eb970870f07233155",
             "to": "0xd46e8dd67c5d32be8058bb8eb970870f07244567",
             "gas": "0x76c0", // 30400
-            "gasPrice": "0x9184e72a000", // 10000000000000
-            "value": "0x9184e72a", // 2441406250
             "data": "0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675",
             "privateFor": ["$PUBKEY1, $PUBKEY2"]
         }
@@ -55,6 +53,11 @@ Example JSON RPC API call to send a private transaction:
     "id":1
 }
 ```
+
+A private transaction has a gas price of 0 and a value of 0: leave `gasPrice` and `value` out. The payload is named `data` or `input`.
+
+!!! warning
+    From `v1.9.7.0` to `v1.17.11.27` a private transaction which named its payload `input` put the payload **in clear** on the chain. Upgrade to `v1.17.11.28`, and treat what was sent that way as public.
 
 See the [Smilo API](../api) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
 
