@@ -35,3 +35,15 @@ A message between nodes is 10 MiB at most. Under every engine, from `v1.17.11.25
 transactions of a block it builds within 8 MiB less 1,000,000 bytes, and fetches receipts which fit no message in parts, so
 that a new node can sync past them. A genesis can make a limit of 9 MiB a rule of the chain (`receiptsLimitBlock`). See
 [block size limits](https://github.com/smilofoundation/go-smilo/blob/master/docs/block-limits.md).
+
+## A block is executed before the vote
+
+From `v1.17.11.26` a validator of Istanbul, Sport and Sport DAO executes a proposed block and compares the result with its
+header before it votes, as the other Byzantine engines do. Before, a proposer with a faulty or modified node could get a
+block committed which no node can import.
+
+The same release fixes Istanbul and Sport DAO networks of more than one validator, where no node imported a block with a
+fee from another one, and gives Sport DAO its default round timeout of 10 seconds and one second between blocks. A chain of
+one validator which ran an earlier release has fee blocks which no other node can import. Upgrade all validators
+together: on a chain with `londonBlock`, a node of an earlier release stops at a block with a dynamic fee transaction. See
+[Fees and SmiloPay](https://github.com/smilofoundation/go-smilo/blob/master/docs/fees.md#changes).
