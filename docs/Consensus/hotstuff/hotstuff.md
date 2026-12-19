@@ -9,8 +9,9 @@ have the same header as the blocks of [QBFT](../qbft/qbft).
 ## How it differs from QBFT
 
 * **The votes go to the leader, not to everybody.** In each view one validator is the leader. It sends the block, collects the
-  votes of the validators into a quorum certificate (QC: the signatures of a quorum), and sends the certificate. The number of
-  messages of a view is linear in the number of validators (`O(N)`), where QBFT is `O(N^2)`.
+  votes of the validators into a quorum certificate (QC: the signatures of a quorum), and sends the certificate. The votes are
+  linear in the number of validators (`O(N)`), where every QBFT validator sends its votes to all. The blocks and certificates are
+  passed on by every validator, so that a partial mesh works: a view still costs up to `O(N^2)` messages.
 * **Three voting phases** (PREPARE, PRECOMMIT, COMMIT) and the decision. The validators lock on the block when they hold the
   PRECOMMIT certificate. The latency is seven message delays, QBFT's is three.
 * **View change.** A validator whose view timed out goes to the next one and tells the leader of it the certificate it holds,
