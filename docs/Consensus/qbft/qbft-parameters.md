@@ -51,7 +51,13 @@ Which validator proposes: `0` round robin (the default), `1` sticky.
 
 ### epoch
 
-Reserved for the votes of validators, which are not done yet.
+The open votes about the validators are dropped at every block whose number divides by `epoch` (default `30000`).
+
+### validator-vote-block
+
+From this block on the validators can be added and removed by vote. Without it they are the ones of the genesis. On a
+running chain: the block has to be above the head; stop each node, run `geth init` with the changed genesis file and
+start it.
 
 ## Running a validator
 
