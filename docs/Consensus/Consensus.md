@@ -44,5 +44,6 @@ block committed which no node can import.
 
 The same release fixes Istanbul and Sport DAO networks of more than one validator, where no node imported a block with a
 fee from another one, and gives Sport DAO its default round timeout of 10 seconds and one second between blocks. A chain of
-one validator which ran an earlier release has fee blocks which no other node can import; see
+one validator which ran an earlier release has fee blocks which no other node can import. Upgrade all validators
+together: on a chain with `londonBlock`, a node of an earlier release stops at a block with a dynamic fee transaction. See
 [Fees and SmiloPay](https://github.com/smilofoundation/go-smilo/blob/master/docs/fees.md#changes).

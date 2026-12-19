@@ -10,6 +10,9 @@ The minimum number of seconds between the time stamps of two blocks. Every node 
 network has settled on a value. Without the flag nodes check no minimum, and a proposer puts one second between blocks
 (from `v1.17.11.26`).
 
+Releases before `v1.17.11.26` ignored this flag and used the value of `--smilobft.blockperiod` (1 by default). A chain
+which was started with the flag was built with that value: on upgrade, drop the flag or set it to 1.
+
 ### Request timeout
 
 `--smilobftdao.requesttimeout 10000`
