@@ -122,6 +122,7 @@ This model imposes a restriction in the ability to modify state in private trans
 Since it's a common use case for a (private) contract to read data from a public contract the virtual machine has the ability to jump into read only mode.
 For each call from a private contract to a public contract the virtual machine will change to read only mode.
 If the virtual machine is in read only mode and the code tries to make a state change the virtual machine stops execution and throws an exception.
+Sending coin is a state change too (from `v1.17.11.27`): a private transaction has a value of 0, and nothing which it runs can send coin of the public state.
 
 The following transactions are allowed:
 
