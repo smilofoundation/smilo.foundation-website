@@ -1,41 +1,33 @@
-# IBFT parameters
+# Sport DAO parameters
 
 ## CLI options
 
 ### Block period
 
-`--istanbul.blockperiod 1`
+`--smilobftdao.blockperiod 1`
 
-Setting the block period is used for how long blocks should be minted by the validators. It is also used for validation
-of block times by all nodes, so should not be changed after deciding a value for the network.
-The setting is a positive integer, and measures the minimum numbers of seconds before the next block is considered 
-valid.
-
-The default value is `1`.
+The minimum number of seconds between the time stamps of two blocks. Every node checks it, so it should not change after a
+network has settled on a value. Without the flag nodes check no minimum, and a proposer puts one second between blocks
+(from `v1.17.11.26`).
 
 ### Request timeout
 
-`--istanbul.requesttimeout 10000`
+`--smilobftdao.requesttimeout 10000`
 
-The request timeout is the timeout at which IBFT will seek to trigger a new round if the previous one did not complete.
-This period increases are the timeout is hit more often. This parameter sets the minimum timeout in the case of normal 
-operation and is measured in milliseconds.
-
-The default value is `10000`.
+The time in milliseconds after which a round which did not finish is followed by another one. The timeout grows as it is
+hit more often; this is its minimum. The default is `10000` (from `v1.17.11.26`; before it was zero when the flag was not
+given).
 
 ## Genesis file options
 
-Within the `genesis.json` file, there is an area for IBFT specific configuration, much like a Clique network 
-configuration. 
+`genesis.json` has a section of the engine in `config`:
 
-The options are as follows: 
 ```
 {
     "config": {
-        "istanbul": {
+        "sportdao": {
             "epoch": 30000,
-            "policy": 0,
-            "ceil2Nby3Block": 0
+            "policy": 0
         },
         ...
     },
@@ -45,25 +37,8 @@ The options are as follows:
 
 ### Epoch
 
-The epoch specifies the number of blocks that should pass before pending validator votes are reset. When the
-`blocknumber%EPOCH == 0`, the votes are reset in order to prevent a single vote from becoming stale. If the existing 
-vote was still due to take place, then it must be resubmitted, along with all its votes.
+The number of blocks after which pending votes are dropped.
 
 ### Policy
 
-The policy refers to the proposer selection policy, which is either `ROUND_ROBIN` or `STICKY`.
-
-A value of `0` denotes a `ROUND_ROBIN` policy, where the next expected proposer is the next in queue. Once a proposer 
-has submitted a valid block, they join the back of the queue and must wait their turn again.
-
-A value of `1` denotes a `STICKY` proposer policy, where a single proposer is selected to mint blocks and does so until
-such a time as they go offline or are otherwise unreachable.
-
-### ceil2Nby3Block
-
-The `ceil2Nby3Block` sets the block number from which to use an updated formula for calculating the number of faulty 
-nodes. This was introduced to enable existing network the ability to upgrade at a point in the future of the network, as
-it is incompatible with the existing formula. For new networks, it is recommended to set this value to `0` to use the 
-updated formula immediately.
-
-To update this value, the same process can be followed as other hard-forks.
+How the proposer is chosen. `0`, round robin: the next validator in turn. `1`, sticky: the same validator until it fails.
