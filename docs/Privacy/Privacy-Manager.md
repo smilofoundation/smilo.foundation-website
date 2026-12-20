@@ -10,6 +10,8 @@ To enable private transactions, use the `PRIVATE_CONFIG` environment variable wh
 export PRIVATE_CONFIG=path/to/tm.ipc
 ``` 
 
+The Privacy Manager must be running while the node runs. A node which has one configured needs it to take a block with a private transaction, also one it is no party of. From `v1.17.11.31` the node waits while it cannot reach its Privacy Manager, and goes on when it is back. A node which needs no private transactions runs with `PRIVATE_CONFIG=ignore`. See [Private transactions](https://github.com/smilofoundation/go-smilo/blob/master/docs/fees.md#private-transactions) for what this means for validators.
+
 The Privacy Manager has two components:
 
 * **Transaction Manager**: See the [Homepage](../../#privacy-manager) and [Tessera's Transaction Manager page](../Tessera/Tessera%20Services/Transaction%20Manager) for more details on the responsibilities of the Transaction Manager
