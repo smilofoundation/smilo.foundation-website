@@ -36,6 +36,17 @@ transactions of a block it builds within 8 MiB less 1,000,000 bytes, and fetches
 that a new node can sync past them. A genesis can make a limit of 9 MiB a rule of the chain (`receiptsLimitBlock`). See
 [block size limits](https://github.com/smilofoundation/go-smilo/blob/master/docs/block-limits.md).
 
+## The header of a block is checked against its parent
+
+From `v1.17.11.29` every Byzantine engine and Raft check the gas used, the gas limit and the base fee of a header against
+its parent, and only the genesis is block 0. Before, every engine but Tendermint and ZBFT took a header of number 0 for
+the genesis and checked no seal: under Sport one unsigned block from any peer became the head of a young chain.
+
+Upgrade all nodes, the validators together: a new node refuses an earlier block which breaks one of the rules. Then ask
+each node for `eth_getBlockByNumber("0x0")`. If the hash is not the one of your genesis, the node took such a block:
+remove its chain data and sync again, the upgrade does not repair it. See
+[the header rules](https://github.com/smilofoundation/go-smilo/blob/master/docs/block-limits.md#number-gas-limit-base-fee-and-coinbase-of-a-header).
+
 ## A block is executed before the vote
 
 From `v1.17.11.26` a validator of Istanbul, Sport and Sport DAO executes a proposed block and compares the result with its
