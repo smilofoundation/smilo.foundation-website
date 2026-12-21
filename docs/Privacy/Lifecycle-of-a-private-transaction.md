@@ -52,3 +52,4 @@ A private transaction pays no gas, but its gas limit is room in the block, as th
 - A private transaction with a gas limit as large as the block leaves no room for another transaction. Set the limit for what the payload needs.
 - The payload is paid as the data of a transaction is (16 gas for each byte which is not zero, 4 for each zero byte), from the gas it runs with. The gas limit has to cover the intrinsic gas of the transaction, the gas of the bytes of the payload and what the payload runs. A payload which costs more than the gas limit leaves does not run, on any party.
 - The gas used in the header and in the receipt of the public transaction is still 0 for a private one.
+- A payload is at most 128 KiB. The node refuses to send a larger one, and a node does not read a larger one from its vault: it takes the answer for no payload, and is not a party of that transaction.
