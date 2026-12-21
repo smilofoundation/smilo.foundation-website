@@ -56,3 +56,12 @@ A private transaction pays no gas, but its gas limit is room in the block, as th
 - The payload is paid as the data of a transaction is (16 gas for each byte which is not zero, 4 for each zero byte), from the gas it runs with. The gas limit has to cover the intrinsic gas of the transaction, the gas of the bytes of the payload and what the payload runs. A payload which costs more than the gas limit leaves runs with no gas on every party: a call to an account without code does nothing, and code stops at its first operation.
 - The gas used in the receipt of a private transaction, and in the header of the block, does not count it: it is still 0.
 - A payload is at most 128 KiB. The node refuses to send a larger one, and a node does not read a larger one from its vault: it takes the answer for no payload, and is not a party of that transaction.
+
+
+## The private state and the receipts of a block
+
+From `v1.17.11.33`. No consensus rule changes.
+
+- The private state of a block is the block's own. Before, a node kept the root of its private state under the public state root, so two side blocks with the same public root (the same transactions with other private payloads) shared one entry, and a party which went from one to the other could go on from the private state of the wrong block. A node keeps it under the hash of the block now, and reads the old entry for a database written before.
+- A party shows its own users the receipt of its private run (`eth_getTransactionReceipt`: the real status and logs). To its peers it serves the public receipts, the ones the header of the block commits to: a private transaction has status 1 and no logs there. Before, a party served its own, and a node which synced receipts from it dropped it as a bad peer. A party of an older release still does: upgrade the parties.
+- A node no longer crashes when a peer asks it for contract code in a snap sync (this was in the releases before).
