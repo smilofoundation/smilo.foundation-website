@@ -44,3 +44,11 @@ In this example, Party A and Party B are party to Transaction AB, whilst Party C
     1. Party C's Transaction Manager returns a 404 NOT FOUND to its Smilo node as it is not a recipient of the transaction.  Recognising that it is not party to this private transaction, the Smilo node will skip the execution of the transaction, so that no changes to its Private StateDB are made    
 
 
+
+## Gas of a private transaction
+
+A private transaction pays no gas, but its gas limit is room in the block, as the gas limit of a public transaction is. The gas limits of the private transactions of a block, and the gas used by its public transactions, are together not more than the gas limit of the block. A party runs the payload up to the gas limit of the transaction, and the other nodes run nothing, so this is what keeps a block from asking more of the parties than a block of public transactions would.
+
+- A private transaction with a gas limit as large as the block leaves no room for another transaction. Set the limit for what the payload needs.
+- The payload is paid as the data of a transaction is (16 gas for each byte which is not zero, 4 for each zero byte), from the gas it runs with. The gas limit has to cover the intrinsic gas of the transaction, the gas of the bytes of the payload and what the payload runs. A payload which costs more than the gas limit leaves does not run, on any party.
+- The gas used in the header and in the receipt of the public transaction is still 0 for a private one.
