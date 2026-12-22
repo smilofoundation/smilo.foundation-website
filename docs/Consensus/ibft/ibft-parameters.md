@@ -67,3 +67,14 @@ it is incompatible with the existing formula. For new networks, it is recommende
 updated formula immediately.
 
 To update this value, the same process can be followed as other hard-forks.
+
+## The users of the Autonity contract
+
+`config.autonityContract.users` lists the accounts of the Autonity contract, each with a `type`: `validator`, `stakeholder` or `participant`.
+From `v1.17.11.38` only the users of type `validator` are validators of the chain: the genesis block lists them, in the order of the users, as
+the validators of block 1, and the contract holds the same list from block 2 on. A stake holder or a participant runs no validator and is
+no member of the committee. A genesis whose users have no validator is refused.
+
+Before `v1.17.11.38` the genesis block listed every user as a validator, so a chain with a stake holder waited for the votes of a node
+which does not run, and a node which read the genesis file again at its next start refused it. The genesis hash of a chain whose users
+include a stake holder or a participant is another one with this release (a chain whose users are all validators keeps its hash).
