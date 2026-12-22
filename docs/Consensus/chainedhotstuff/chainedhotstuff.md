@@ -18,6 +18,8 @@ authority consensus with a fixed set of validators and immediate finality. Smilo
 For a new chain [Jolteon](../jolteon/jolteon) commits one block sooner with the same messages: use this engine when the rules of the
 HotStuff paper are what you need.
 
+* **A node which is not a validator** has as its head the block which the header of a child certifies: when it imports a block, the parent of that block (whose QC the header holds) becomes its head, and the block itself, which has no certificate of its own yet, is kept without being the head. So from `v1.17.11.37` its `latest` block is a block behind the newest block it has, and a block which only a faulty leader signed is never its head. A validator keeps its head with the certificates it sees.
+
 ## What it does not do
 
 * Changing the validators, BLS aggregation of the certificates, evidence of faulty validators.

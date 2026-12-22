@@ -12,6 +12,8 @@ finality. Smilo has it in the Smilo node (go-smilo), chosen by the `monadbft` ke
 
 The quorum is `ceil(2N/3)`; the leader of the view `v` is the validator `v mod N`; at least four validators.
 
+* **A node which is not a validator** has as its head the block which the header of a child certifies: when it imports a block, the parent of that block (whose QC the header holds) becomes its head, and the block itself, which has no certificate of its own yet, is kept without being the head. So from `v1.17.11.37` its `latest` block is a block behind the newest block it has, and a block which only a faulty leader signed is never its head. A validator keeps its head with the certificates it sees.
+
 ## What it does not do yet
 
 * The backup QCs (leader fault isolation) and the QC made from the votes of timeout messages: the paper makes them an optimization of latency.
