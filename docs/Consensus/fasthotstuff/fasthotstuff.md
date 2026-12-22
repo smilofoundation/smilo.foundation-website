@@ -12,6 +12,8 @@ Fast-HotStuff (Jalalzai, Niu, Feng and Gai, IEEE TDSC 2024, [arXiv 2010.11454](h
 
 The quorum is `ceil(2N/3)`; the leader of the round `r` is the validator `r mod N`; one validator, or at least four.
 
+* **A node which is not a validator** has as its head the block which the header of a child certifies: when it imports a block, the parent of that block (whose QC the header holds) becomes its head, and the block itself, which has no certificate of its own yet, is kept without being the head. So from `v1.17.11.37` its `latest` block is a block behind the newest block it has, and a block which only a faulty leader signed is never its head. A validator keeps its head with the certificates it sees.
+
 ## What it does not do yet
 
 * BLS aggregation (the paper's cheaper check of the AggQC), blacklisting a leader by the proof of its bad proposal, changing the validators, accountability.
