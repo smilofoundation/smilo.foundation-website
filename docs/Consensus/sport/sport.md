@@ -94,6 +94,20 @@ For all transactions blocks:
 - Invalid proposals are not to be penalized for client implementation simplicity.
 - A proposal coming into effect entails discarding all pending votes for that proposal (both for and against) and starts with a clean slate.
 
+A block which a validator proposes without a vote is not a vote. It has the address of the validator as coinbase (the block
+reward goes there) and the zero nonce, which is also the nonce of a vote to remove a validator. From `v1.17.11.36` a block
+of a validator whose coinbase is the validator itself is never a vote to remove it (before, every block of a validator was
+one, and a chain of one validator ended with its first block). So:
+
+- A validator is removed by the votes of the others: more than half of the validators have to vote, and the target is not
+  one of the voters. Of four validators three are needed, of three both of the others, of two nothing can be removed by a
+  vote.
+- A validator can not resign with a vote of its own. The others vote it out.
+- A validator which proposes a vote for an address (`smilobft.propose`) also sends the reward of the block to that address.
+
+Upgrade all nodes together. A node which keeps a snapshot stored by an earlier release (one at each 1024th block) holds
+votes of validators against themselves, until each of them has proposed a block.
+
 #### Future message and backlog
 
 In an asynchronous network environment, one may receive future messages which cannot be processed in the current state. For example, a validator can receive `COMMIT` messages on `NEW ROUND`. We call this kind of message a "future message." When a validator receives a future message, it will put the message into its **backlog** and try to process later whenever possible.
