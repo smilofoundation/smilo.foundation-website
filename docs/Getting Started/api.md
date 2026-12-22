@@ -57,8 +57,8 @@ web3.eth.sendTransaction({
 
 __To support sending raw transactions in Smilo, the `web3.eth.sendRawPrivateTransaction(string, object)` API method has been created.__
 
-!!! warning
-    This call does not work with Smilo-blackbox ([go-smilo #299](https://github.com/smilofoundation/go-smilo/issues/299)). Use `eth.sendTransaction` with `privateFor`.
+!!! note
+    A raw private send needs Smilo-blackbox v2.0.2 or later and go-smilo v1.17.11.35 or later. A node with an older vault refuses the call before anything is sent. `eth.sendTransaction` with `privateFor` works with every release.
 
 ```js
 web3.eth.sendRawPrivateTransaction(signedTransactionData [, privateData] [, callback])
@@ -66,7 +66,9 @@ web3.eth.sendRawPrivateTransaction(signedTransactionData [, privateData] [, call
 
 Sends a pre-signed transaction. For example can be signed using: https://github.com/SilentCicero/ethereumjs-accounts
 
-__Important:__ Please note that before calling this API, a `storeraw` api need to be called first to Smilo's private transaction manager. Instructions on how to do this can be found [here](../../Privacy/Tessera/Usage/Interface%20&%20API/).
+__Important:__ Please note that before calling this API, a `storeraw` api need to be called first to Smilo's private transaction manager (Smilo-blackbox). Instructions on how to do this can be found [here](../../Privacy/Tessera/Usage/Interface%20&%20API/). The vault answers the key of the payload, which does not depend on the recipients: put it in the `data` of the transaction, sign the transaction, and send it with `privateFor`. The node asks the vault to give the payload to the recipients under that key, and refuses the send when the vault answers another key. `eth.fillTransaction` with `privateFor` does the first step through the node.
+
+A private transaction has a gas price of 0 and a value of 0, and is signed as a private one (V 37 or 38) or without a chain ID (V 27 or 28; the node marks it as private).
 
 ##### Parameters
  1. `String` - Signed transaction data in HEX format
