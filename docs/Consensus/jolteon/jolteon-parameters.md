@@ -7,7 +7,11 @@ The `jolteon` section of the `config` of the genesis file:
   "validators": ["0x<node key address 1>", "0x<node key address 2>", "0x<node key address 3>", "0x<node key address 4>"],
   "block-period": 1,
   "round-timeout": 2000,
-  "relay": false
+  "relay": false,
+  "bls-keys": {
+    "0x<validator 1>": { "key": "0x<48 bytes>", "proof": "0x<96 bytes>" },
+    "0x<validator 2>": { "key": "0x<48 bytes>", "proof": "0x<96 bytes>" }
+  }
 }
 ```
 
@@ -15,6 +19,7 @@ The `jolteon` section of the `config` of the genesis file:
 * `block-period`: the least number of seconds between two blocks (default 1).
 * `round-timeout`: the time a round may take on top of the block period, in milliseconds (default 2000). It doubles for each round in a row without a certificate, up to 60 seconds.
 * `relay` (optional, default false): the validators pass signed messages on, so that they need only be connected through each other (a line, a ring, a star) instead of being peers of every other one. It costs up to (N-1)(N-2) more copies of each proposal in a full mesh, and is a setting of the whole chain: set it on every validator from the genesis, never on a running chain.
+* `bls-keys` (optional, left out by default): the BLS key and its proof of every validator, from `geth hotstuffblskey --chainid <id> <datadir>/geth/autonitykeys`. With it the QC of every block is one aggregate signature of 96 bytes and a bitmap instead of a list of signatures (with 4 validators 136 bytes against 239, with 1000 validators 263 bytes against 44.7 KB), and the TC is a short list of such groups. There has to be one entry for every validator, and none twice. It is a setting of the whole chain: set it from the genesis on every validator, never on a running chain (a node refuses a changed one). The leader checks each vote with a pairing, which costs more time than an ECDSA vote at every number of validators; no cryptographer has read this construction. See [the engine page](https://github.com/smilofoundation/go-smilo/blob/master/docs/jolteon.md#bls-aggregate-certificates).
 
 The `mixHash` of the genesis must be `0x000000000000000000000000000000000000000000000000536d696c6f204a6f6c746f6e`, and `extraData` 32 zero bytes. Every validator starts the node with `--mine`,
 its node key as `--nodekey` and `--gcmode archive`; the validators are static or trusted peers of each other (or, with `"relay": true`, connected through each other).
