@@ -16,7 +16,8 @@ The quorum is `ceil(2N/3)`; the leader of the round `r` is the validator `r mod 
 
 ## What it does not do yet
 
-* BLS aggregation (the paper's cheaper check of the AggQC), blacklisting a leader by the proof of its bad proposal, changing the validators, accountability.
+* Blacklisting a leader by the proof of its bad proposal, changing the validators, accountability.
+* BLS aggregation for a running chain: from `v1.17.11.44` a chain has BLS aggregate certificates if its genesis has `bls-keys` (see the parameters page), and has them from block 1 or never.
 * Run every validator with `--gcmode archive`.
 
 The parameters and the genesis file are in [Fast-HotStuff parameters](./fasthotstuff-parameters), the RPC API in [Fast-HotStuff RPC API](./fasthotstuff-rpc-api). The source and the tests are in the
