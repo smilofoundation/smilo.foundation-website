@@ -16,7 +16,8 @@ The quorum is `ceil(2N/3)`; the leader of the round `r` is the validator `r mod 
 
 ## What it does not do yet
 
-* Blacklisting a leader by the proof of its bad proposal, changing the validators, accountability.
+* Blacklisting a leader by the proof of its bad proposal, evidence of a validator which signed two things (accountability), changing the validators by a contract or by weights.
+* Validator votes: from `v1.17.11.45` the validators change by votes at checkpoints if the genesis has `validator-vote-block` (see the parameters page and the RPC page), and never otherwise.
 * BLS aggregation for a running chain: from `v1.17.11.44` a chain has BLS aggregate certificates if its genesis has `bls-keys` (see the parameters page), and has them from block 1 or never.
 * Run every validator with `--gcmode archive`.
 
