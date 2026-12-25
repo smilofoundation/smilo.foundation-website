@@ -12,11 +12,12 @@ Fast-HotStuff (Jalalzai, Niu, Feng and Gai, IEEE TDSC 2024, [arXiv 2010.11454](h
 
 The quorum is `ceil(2N/3)`; the leader of the round `r` is the validator `r mod N`; one validator, or at least four.
 
+* **Evidence.** A node keeps the proof when it sees a leader seal two blocks of one round, a validator sign votes for two blocks of one round, two QCs of one round, or the leader of a round seal a block whose proof does not hold (a QC or an AggQC which does not verify, a round which does not follow from them, a block which extends below the highest QC of its AggQC: the paper says such a proposal "can be used as proof to blacklist the primary"). `fasthotstuff.getEvidence`, see the [RPC API](./fasthotstuff-rpc-api). Nothing is penalised by the engine: the proof is for the operators. From `v1.17.11.46`.
 * **A node which is not a validator** has as its head the block which the header of a child certifies: when it imports a block, the parent of that block (whose QC the header holds) becomes its head, and the block itself, which has no certificate of its own yet, is kept without being the head. So from `v1.17.11.37` its `latest` block is a block behind the newest block it has, and a block which only a faulty leader signed is never its head. A validator keeps its head with the certificates it sees.
 
 ## What it does not do yet
 
-* Blacklisting a leader by the proof of its bad proposal, evidence of a validator which signed two things (accountability), changing the validators by a contract or by weights.
+* A penalty for a validator with proof against it (the paper's blacklisting of a primary): the engine has no contract, it keeps the proof and the validators can vote the leader out. Changing the validators by a contract or by weights.
 * Validator votes: from `v1.17.11.45` the validators change by votes at checkpoints if the genesis has `validator-vote-block` (see the parameters page and the RPC page), and never otherwise.
 * BLS aggregation for a running chain: from `v1.17.11.44` a chain has BLS aggregate certificates if its genesis has `bls-keys` (see the parameters page), and has them from block 1 or never.
 * Run every validator with `--gcmode archive`.
