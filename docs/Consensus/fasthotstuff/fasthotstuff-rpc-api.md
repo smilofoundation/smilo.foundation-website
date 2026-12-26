@@ -25,6 +25,12 @@ The BLS key of this node and the proof for its address on this chain, which go i
 fasthotstuff.blsKey()
 ```
 
+### fasthotstuff.getEvidence
+The proofs of validators which signed two things where an honest one signs one, or sealed a block whose proof does not hold, newest last; `[]` when there is none. Each entry has a `kind` (`proposal`: the leader of a round sealed two blocks of it; `vote`: a validator signed votes for two blocks of one round; `certificate`: two QCs of one round, naming the validators in both; `badproposal`: the leader of a round sealed a block whose QC or AggQC does not verify, whose round does not follow from them, or which extends below the highest QC of its AggQC) and the headers, signatures or QCs, so that someone who did not see the fault can check it. Only what reaches this node is kept: at most 256 entries, 16 for one validator. A timeout is never evidence. From `v1.17.11.46`.
+```
+fasthotstuff.getEvidence()
+```
+
 ## Validator votes (only on a chain with `validator-vote-block`, from `v1.17.11.45`)
 
 ### fasthotstuff.propose
