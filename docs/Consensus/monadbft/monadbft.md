@@ -17,7 +17,8 @@ The quorum is `ceil(2N/3)`; the leader of the view `v` is the validator `v mod N
 ## What it does not do yet
 
 * The backup QCs (leader fault isolation) and the QC made from the votes of timeout messages: the paper makes them an optimization of latency.
-* BLS aggregation, changing the validators, accountability.
+* Changing the validators, accountability.
+* BLS aggregation for a running chain: from `v1.17.11.48` a chain has BLS aggregate certificates if its genesis has `bls-keys` (see the parameters page), and has them from block 1 or never.
 * Run every validator with `--gcmode archive`.
 
 The parameters and the genesis file are in [MonadBFT parameters](./monadbft-parameters), the RPC API in [MonadBFT RPC API](./monadbft-rpc-api). The source and the tests are in the

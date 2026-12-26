@@ -18,3 +18,9 @@ The addresses of the validators of the network.
 ```
 monadbft.validators()
 ```
+
+### monadbft.blsKey
+The BLS key of this node and the proof for its address on this chain, which go into the `bls-keys` of a genesis (the same as `geth hotstuffblskey` prints). Only on a node of a chain which has `bls-keys` (it needs the chain id). The console object `monadbft` exists from `v1.17.11.48`; before it the call was the RPC method `monadbft_blsKey`.
+```
+monadbft.blsKey()
+```
