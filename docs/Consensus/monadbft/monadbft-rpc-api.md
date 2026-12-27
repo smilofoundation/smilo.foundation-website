@@ -24,3 +24,36 @@ The BLS key of this node and the proof for its address on this chain, which go i
 ```
 monadbft.blsKey()
 ```
+
+## Validator votes (only on a chain with `validator-vote-block`, from `v1.17.11.49`)
+
+There is no `getEvidence` on `monadbft` yet (the next release of its round of work). On a node of a release before `v1.17.11.49` these calls do not exist.
+
+### monadbft.propose
+Vote to add (`true`) or to drop (`false`) a validator, in the blocks this node proposes. Kept in memory only. On a chain with `bls-keys` a vote to add carries the BLS key and its proof of the new validator (what `monadbft.blsKey` shows on the new node).
+```
+monadbft.propose("0x<address>", true)
+monadbft.propose("0x<address>", true, "0x<BLS key>", "0x<proof>")
+```
+
+### monadbft.discard
+Stop voting about an address.
+```
+monadbft.discard("0x<address>")
+```
+
+### monadbft.proposals
+What this node votes for.
+
+### monadbft.getVotes
+The open votes since the last checkpoint, at a block (`"latest"`).
+```
+monadbft.getVotes("latest")
+```
+
+### monadbft.getValidators
+The validators in effect for the next block, at a block.
+```
+monadbft.getValidators("latest")
+```
+The answer of `monadbft.status` has `pending`: the list of a checkpoint which is not committed yet.

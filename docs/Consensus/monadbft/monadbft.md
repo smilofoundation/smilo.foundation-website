@@ -17,7 +17,8 @@ The quorum is `ceil(2N/3)`; the leader of the view `v` is the validator `v mod N
 ## What it does not do yet
 
 * The backup QCs (leader fault isolation) and the QC made from the votes of timeout messages: the paper makes them an optimization of latency.
-* Changing the validators, accountability.
+* Accountability (evidence against faulty validators): the next release of its round of work.
+* Validator votes: from `v1.17.11.49` the validators change by votes at checkpoints if the genesis has `validator-vote-block` (see the parameters page and the RPC page), and never otherwise. With five validators of which one is silent every validator which is up is needed for a quorum, and the one which comes after the silent one makes no block of its own (the same as before votes): a vote is in a block its voter makes, so that validator's vote never reaches a header: count the votes of the others when you vote the silent one out.
 * BLS aggregation for a running chain: from `v1.17.11.48` a chain has BLS aggregate certificates if its genesis has `bls-keys` (see the parameters page), and has them from block 1 or never.
 * Run every validator with `--gcmode archive`.
 
