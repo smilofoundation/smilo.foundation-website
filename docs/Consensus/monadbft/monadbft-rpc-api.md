@@ -25,9 +25,15 @@ The BLS key of this node and the proof for its address on this chain, which go i
 monadbft.blsKey()
 ```
 
+### monadbft.getEvidence
+The proofs of validators which signed two things where an honest one signs one, or signed a proposal which does not hold, newest last; `[]` when there is none. Each entry has a `kind` (`proposal`: the leader of a view signed the proposal id of two blocks of it, which a proposal, the tip of a timeout or the high tip of a TC shows; `vote`: a validator signed votes for two blocks of one view, which a vote, a late vote or the tip vote of a timeout shows; `certificate`: two QCs of one view, naming the validators in both; `badproposal`: the leader of a view signed a proposal whose QC, TC, NEC or tip does not hold, with its `Bind` when it carries a TC or an NEC) and the headers, signatures or certificates, so that someone who did not see the fault can check it. Only what reaches this node is kept: at most 256 entries, 16 for one validator. A timeout is never evidence. From `v1.17.11.50`.
+```
+monadbft.getEvidence()
+```
+
 ## Validator votes (only on a chain with `validator-vote-block`, from `v1.17.11.49`)
 
-There is no `getEvidence` on `monadbft` yet (the next release of its round of work). On a node of a release before `v1.17.11.49` these calls do not exist.
+On a node of a release before `v1.17.11.49` these calls do not exist.
 
 ### monadbft.propose
 Vote to add (`true`) or to drop (`false`) a validator, in the blocks this node proposes. Kept in memory only. On a chain with `bls-keys` a vote to add carries the BLS key and its proof of the new validator (what `monadbft.blsKey` shows on the new node).
