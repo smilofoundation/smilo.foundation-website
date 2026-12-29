@@ -18,13 +18,14 @@ authority consensus with a fixed set of validators and immediate finality. Smilo
 For a new chain [Jolteon](../jolteon/jolteon) commits one block sooner with the same messages: use this engine when the rules of the
 HotStuff paper are what you need.
 
+* **Leader reputation (optional).** With the genesis key `leader-reputation` (from `v1.17.11.52`) the leader of a round is read from a schedule whose weights follow who authored a block lately, so a validator which is down leads rarely and the chain spends fewer rounds on timeouts. With four validators and one down, on real processes, 5% of the 60 blocks came after a timeout certificate. It needs no vote and no contract; it is set in the genesis and cannot change later. See [the parameters](./chainedhotstuff-parameters).
 * **Evidence.** A node keeps the proof when it sees a leader seal two blocks of one round, a validator sign votes for two blocks of one round, or two QCs of one round (`chainedhotstuff.getEvidence`, see the [RPC API](./chainedhotstuff-rpc-api)). Nothing is penalised by the engine: the proof is for the operators. From `v1.17.11.43`.
 * **A node which is not a validator** has as its head the block which the header of a child certifies: when it imports a block, the parent of that block (whose QC the header holds) becomes its head, and the block itself, which has no certificate of its own yet, is kept without being the head. So from `v1.17.11.37` its `latest` block is a block behind the newest block it has, and a block which only a faulty leader signed is never its head. A validator keeps its head with the certificates it sees.
 
 ## What it does not do
 
 * BLS aggregate certificates for a running chain: a chain has them from its genesis or never.
-* Changing the validators by a contract, weights, removing a validator which is down by itself: the validators change only by votes, from a genesis with `validator-vote-block`.
+* Changing the validators by a contract, stake weights, removing a validator which is down by itself (the leader reputation only makes it lead less): the validators change only by votes, from a genesis with `validator-vote-block`.
 * Passing messages on: every validator has to be a peer of every other one.
 * Run every validator with `--gcmode archive`: after a crash the head of a node can go back otherwise.
 

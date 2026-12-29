@@ -13,6 +13,7 @@ immediate finality, chained and with a two-block commit rule. Smilo has it in th
 * **Timeouts.** A validator whose round took too long stops voting in it and tells the others with its highest QC. A quorum of timeouts is a timeout certificate (TC), which takes
   everyone to the next round; the next leader proposes with it, extending the highest QC the timeouts have seen. When a validator is down its rounds end this way, and the chain goes on.
 * **The head is the block of the highest QC.** A proposal is executed before it is voted for; the head of the chain moves to a block when it is certified.
+* **Leader reputation (optional).** With the genesis key `leader-reputation` (from `v1.17.11.52`) the leader of a round is read from a schedule whose weights follow who authored a block lately, so a validator which is down leads rarely and the chain spends fewer rounds on timeouts. With four validators and one down, on real processes, 12% of the 60 blocks came after a timeout certificate. It needs no vote and no contract; it is set in the genesis and cannot change later. See [the parameters](./jolteon-parameters).
 * **Evidence.** A node keeps the proof when it sees a leader seal two blocks of one round, a validator sign votes for two blocks of one round, or two QCs of one round (`jolteon.getEvidence`, see the [RPC API](./jolteon-rpc-api)). Nothing is penalised by the engine: the proof is for the operators. From `v1.17.11.43`.
 * **A node which is not a validator** has as its head the block which the header of a child certifies: when it imports a block, the parent of that block (whose QC the header holds) becomes its head, and the block itself, which has no certificate of its own yet, is kept without being the head. So from `v1.17.11.37` its `latest` block is a block behind the newest block it has, and a block which only a faulty leader signed is never its head. A validator keeps its head with the certificates it sees.
 
@@ -20,7 +21,7 @@ immediate finality, chained and with a two-block commit rule. Smilo has it in th
 
 * The asynchronous fallback of the paper (Ditto).
 * BLS aggregate certificates for a running chain: a chain has them from its genesis or never.
-* Changing the validators by a contract, weights, removing a validator which is down by itself: the validators change only by votes, from a genesis with `validator-vote-block`.
+* Changing the validators by a contract, stake weights, removing a validator which is down by itself (the leader reputation only makes it lead less): the validators change only by votes, from a genesis with `validator-vote-block`.
 * Run every validator with `--gcmode archive`: after a crash the head of a node can go back otherwise.
 
 The parameters and the genesis file are in [Jolteon parameters](./jolteon-parameters), the RPC API in [Jolteon RPC API](./jolteon-rpc-api). The source and the tests are in the
