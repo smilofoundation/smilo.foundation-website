@@ -43,6 +43,16 @@ headers, with more than half of the current validators. See [validator voting](h
 A message between validators is 10 MiB at most. The node builds blocks with up to 7 MiB of transactions, and a
 validator refuses a proposed block above 9 MiB. The PREPARE proof of a later round travels with one copy of the block.
 
+## Evidence
+
+A node keeps the proof when it sees a validator sign two things where an honest one signs one: two `PRE-PREPARE`
+messages of the proposer of a round (about two blocks which extend the last block), or two `PREPARE` or two `COMMIT`
+messages of a validator in one round, about two blocks. The proof is the two signed messages: anyone with the validators
+of that height can check it. It is shown over RPC (`qbft.getEvidence`) and there is **no penalty**: the other validators
+can vote the validator out. It needs no setting and changes no message or rule. A message does not name the chain, so a
+`PREPARE` or a `COMMIT` signed with the same key on another chain at the same height and round looks the same. See the
+[go-smilo documentation](https://github.com/smilofoundation/go-smilo/blob/master/docs/qbft.md) for what it does not catch.
+
 ## What it does not do yet
 
 * The validators cannot be taken from a smart contract.

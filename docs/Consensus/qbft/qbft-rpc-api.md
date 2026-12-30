@@ -59,4 +59,25 @@ The validators and the open votes at a block.
 qbft.getVotes(blockNumber)
 ```
 
+### qbft.getEvidence
+The proofs which this node keeps of validators which signed two things where an honest one signs one, newest last: the id,
+the kind (`proposal`, `prepare` or `commit`), the height, the round, the validator, the two digests and the size of the two
+messages.
+```
+qbft.getEvidence()
+```
+
+### qbft.getEvidenceById
+One proof with the two signed messages.
+```
+qbft.getEvidenceById(id)
+```
+
+### qbft.checkEvidence
+Checks a proof against the validators of its height and the chain of this node: nothing (null) when it proves what it says,
+an error when it does not. The proof is not kept. A height above the next block is refused.
+```
+qbft.checkEvidence(evidence)
+```
+
 Whoever reaches the `qbft` namespace of a validator steers its vote: do not expose it.
